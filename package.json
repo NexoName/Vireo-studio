@@ -1,0 +1,26 @@
+{
+  "name": "vireo-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Vireo Studio - a premium, local-first social media and meme studio PWA.",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "dev": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs",
+    "test:unit": "node --test \"tests/unit/*.test.js\"",
+    "test:integration": "node --test \"tests/integration/*.test.js\"",
+    "test:e2e": "playwright test",
+    "test:fast": "npm run check && npm run test:unit && npm run test:integration",
+    "test": "npm run check && npm run test:unit && npm run test:integration && npm run test:e2e",
+    "icons": "node scripts/generate-icons.mjs",
+    "seo": "node scripts/seo.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "fake-indexeddb": "^6.2.9"
+  }
+}

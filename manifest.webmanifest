@@ -1,0 +1,57 @@
+{
+  "id": "/",
+  "name": "Vireo Studio",
+  "short_name": "Vireo",
+  "description": "A premium, local-first social media and meme studio. Your drafts and images stay on your device.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "categories": ["photo", "graphics", "productivity", "social"],
+  "icons": [
+    {
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Font Lab",
+      "short_name": "Font Lab",
+      "description": "Open the Cursed & Aesthetic Font Lab.",
+      "url": "/studio/fontlab",
+      "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Deep-Fried Meme Editor",
+      "short_name": "Deep-Fried",
+      "description": "Open the Deep-Fried Meme Editor.",
+      "url": "/studio/fried",
+      "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

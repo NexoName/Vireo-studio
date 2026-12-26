@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>http://localhost:3000/</loc>
+  </url>
+  <url>
+    <loc>http://localhost:3000/studio/fontlab</loc>
+  </url>
+  <url>
+    <loc>http://localhost:3000/studio/symbols</loc>
+  </url>
+  <url>
+    <loc>http://localhost:3000/studio/aura</loc>
+  </url>
+  <url>
+    <loc>http://localhost:3000/studio/post</loc>
+  </url>
+  <url>
+    <loc>http://localhost:3000/studio/chat</loc>
+  </url>
+  <url>
+    <loc>http://localhost:3000/studio/fried</loc>
+  </url>
+  <url>
+    <loc>http://localhost:3000/studio/motion</loc>
+  </url>
+  <url>
+    <loc>http://localhost:3000/privacy</loc>
+  </url>
+</urlset>
