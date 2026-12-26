@@ -57,7 +57,7 @@ The site is static. No build step is required.
 4. Build output directory: `/` (repository root).
 5. Environment variables: none.
 
-`_headers` sets a strict CSP plus security headers and no-cache rules for `sw.js`. `_redirects` provides the SPA fallback to `/index.html` for deep links such as `/studio/fontlab` or `/studio/fried`.
+`_headers` sets a strict CSP plus security headers and no-cache rules for `sw.js`. Cloudflare Pages provides the automatic SPA fallback to `/index.html` for deep links such as `/studio/fontlab` or `/studio/fried`. Do not add a catch-all `_redirects` file (it causes an infinite-loop error) and do not add a top-level `404.html` (it disables the automatic fallback).
 
 ### SEO metadata and site URL
 
@@ -107,7 +107,7 @@ index.html                 Semantic shell, inline icon sprite, ad containers, li
 offline.html               Self-contained offline fallback
 manifest.webmanifest       Installable PWA manifest
 sw.js                      App-shell precache, navigation fallback, explicit updates
-_headers, _redirects       Cloudflare Pages headers and SPA fallback
+_headers                   Cloudflare Pages headers and service worker no-cache rules
 css/                       Design tokens, base, layout, components, studio, tools, offline
 js/app.js                  Boot, wiring, router, views, service-worker registration
 js/core/                   Routes, router, settings store, tool registry, tool lifecycle

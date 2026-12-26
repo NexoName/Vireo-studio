@@ -145,7 +145,7 @@ Phase 1 fixes that remain in place:
 - Real camera/gallery file picker and real large photos or videos. E2E uses Playwright `setInputFiles` with a 512×512 PNG and a tiny generated WebM clip.
 - Real screen readers (TalkBack, VoiceOver, NVDA) and switch access. Semantics, focus order, live regions and selected-state behavior are tested programmatically.
 - Real network sharing (Web Share sheet with files), real microphone/audio behavior and real clipboard permission prompts.
-- Real Cloudflare Pages deployment and CDN header behavior; `_headers` and `_redirects` are checked statically and equivalent headers are sent by the local server.
+- Real Cloudflare Pages deployment and CDN header behavior; `_headers` and the absence of `_redirects` and `404.html` are checked statically and equivalent headers are sent by the local server.
 - Third-party advertisement provider behavior; none is integrated.
 - Long-duration multi-tab usage and storage eviction by the browser under pressure.
 - Real device orientation changes, background/foreground transitions and touch dragging outside synthetic pointer events.

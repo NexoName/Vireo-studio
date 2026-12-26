@@ -16,7 +16,8 @@ Status: **Ready with limitations** (see verdict at the end).
 ## 2. Build and static deployment
 
 - [x] No build step, no bundler, no backend, no Node.js runtime in production.
-- [x] Static entry points exist: `index.html`, `offline.html`, `manifest.webmanifest`, `sw.js`, `_headers`, `_redirects`, `robots.txt`, `sitemap.xml`, `css/`, `js/`, `assets/`.
+- [x] Static entry points exist: `index.html`, `offline.html`, `manifest.webmanifest`, `sw.js`, `_headers`, `robots.txt`, `sitemap.xml`, `css/`, `js/`, `assets/`.
+- [x] No catch-all `_redirects` file and no top-level `404.html`; Cloudflare Pages provides the automatic SPA fallback.
 - [x] All local imports and HTML asset references resolve (`npm run check`).
 - [x] Deep links such as `/studio/fried`, `/studio/post`, `/privacy` and `/settings` work on refresh or direct load through the SPA fallback (E2E).
 - [x] Unknown routes render the in-app not-found view without a server error and with `noindex,nofollow`.

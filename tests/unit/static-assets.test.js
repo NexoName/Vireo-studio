@@ -132,7 +132,7 @@ test('every icon referenced by the shell, registry and scripts exists in the inl
 });
 
 test('runtime code avoids unsafe HTML sinks and external network URLs', async () => {
-  const files = [...await runtimeFiles(), 'index.html', 'offline.html', 'manifest.webmanifest', 'sw.js', '_headers', '_redirects'];
+  const files = [...await runtimeFiles(), 'index.html', 'offline.html', 'manifest.webmanifest', 'sw.js', '_headers'];
   for (const relativePath of files) {
     const source = await readSource(relativePath);
     assert.doesNotMatch(source, /\.innerHTML\s*=|\.outerHTML\s*=|insertAdjacentHTML\s*\(|document\.write\s*\(/, `${relativePath} uses an unsafe HTML sink`);
@@ -141,7 +141,7 @@ test('runtime code avoids unsafe HTML sinks and external network URLs', async ()
   }
 });
 
-test('deployment headers and SPA redirects are present and restrictive', async () => {
+test('deployment headers are present and restrictive, and Cloudflare SPA routing needs no redirects file', async () => {
   const headers = await readSource('_headers');
   assert.match(headers, /Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'/);
   assert.match(headers, /X-Content-Type-Options: nosniff/);
@@ -150,8 +150,8 @@ test('deployment headers and SPA redirects are present and restrictive', async (
   assert.match(headers, /object-src 'none'/);
   assert.match(headers, /\/sw\.js[\s\S]*Cache-Control: no-cache, no-store, must-revalidate/);
   assert.match(headers, /Service-Worker-Allowed: \//);
-  const redirects = await readSource('_redirects');
-  assert.match(redirects, /^\/\* \/index\.html 200$/m);
+  assert.equal(existsSync(path.join(root, '_redirects')), false, 'Cloudflare Pages handles SPA fallback without a catch-all _redirects file');
+  assert.equal(existsSync(path.join(root, '404.html')), false, 'a top-level 404.html would disable Cloudflare Pages automatic SPA fallback');
 });
 
 test('offline page is self-contained, local and accessible', async () => {

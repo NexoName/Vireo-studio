@@ -68,6 +68,6 @@ No Cloudflare account, DNS or Cloudflare Pages project settings were changed. No
 ## 6. Cloudflare Pages readiness
 
 - The site is fully static. No Node.js runtime is needed in production.
-- Existing Cloudflare configuration: no build command, output directory `/`, `_headers` for CSP/security headers and `sw.js` no-cache, `_redirects` for SPA history fallback to `/index.html` with status 200. Deep links such as `/studio/fried` reload through the fallback (verified locally in E2E).
+- Existing Cloudflare configuration: no build command, output directory `/`, `_headers` for CSP/security headers and `sw.js` no-cache, and no `_redirects` file or top-level `404.html`, so Cloudflare Pages uses its automatic SPA fallback to `/index.html`. A catch-all `_redirects` rule caused an infinite-loop deployment error and was removed. Deep links such as `/studio/fried` reload through the local fallback (verified in E2E).
 - `sw.js` uses relative-to-origin paths only and respects `_headers` no-cache on itself, so deployments do not fight the service worker cache. A new deployment must bump `CACHE_VERSION`; the update waits for the user and flushes autosave first.
 - Not verified: the live Cloudflare Pages deployment URL, production response headers and cache behaviour. See `release-checklist.md`.
